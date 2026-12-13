@@ -1,4 +1,3 @@
-# Online-Retail-Analytics
+# Online Retail Analytics
 
-## WORK-IN-PROGRESS 
-### Currently using Power BI to visualise the results.
+## Project Background & Overview
