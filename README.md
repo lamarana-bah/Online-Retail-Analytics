@@ -2,15 +2,17 @@
 
 ## Project Background & Overview
 
-This project uses the Online Retail II dataset (available [here](https://archive.ics.uci.edu/dataset/502/online+retail+ii)), which contains transactions for a UK-based online store specialising in unique, all-occasion giftware. The dataset contains the business's transactions from 01/12/2009 to 09/12/2011, and  customer base of the store are mostly wholesalers.
+This project uses the Online Retail II dataset (available [here](https://archive.ics.uci.edu/dataset/502/online+retail+ii)), which contains transactions for a UK-based online store specialising in unique, all-occasion giftware. The dataset contains the business's transactions from 01/12/2009 to 09/12/2011, and the  customer base of the store is mostly wholesalers.
 
-The business kept detail records of cancellations, purchases and other transaction adjustments, over the two years, which provides insights into the business  historical trading activities
+The business kept detailed records of cancellations, purchases and other transaction adjustments over the two years, which provide insights into the business's  historical trading activities
 
 ## Project Overview
-The aim of this project is to analyse the business performance by analysing its transaction records and recommend areas for improvement.
+This project aims to evaluate the business performance by analysing its transaction records and identify areas for improvement.
 
-In this project, SQL server and power BI was used in three key analytical areas:
+In this project, SQL Server and Power BI were used in three key analytical areas:
 
-  -  **Business Performance:** Investigate sales trends, orders and revenues
-  -  **Product Demand and Basket Analysis:** Identified top products sold by revenue and units sold and basket values
+  -  **Business Performance:** Examined sales trends, order volumes and revenues
+  -  **Product Demand and Basket Analysis:** Identified top products performing products by revenue and units sold and analysed basket values
   -  **Markets & Operational Risk:** Compared the performance of UK & non-UK markets, and evaluated product cancellations
+    
+The interactive Power BI dashboard, with the three key analytical areas mentioned above,  can be downloaded here
