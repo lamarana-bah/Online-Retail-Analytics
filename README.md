@@ -15,4 +15,4 @@ In this project, SQL Server and Power BI were used in three key analytical areas
   -  **Product Demand and Basket Analysis:** Identified top products performing products by revenue and units sold and analysed basket values
   -  **Markets & Operational Risk:** Compared the performance of UK & non-UK markets, and evaluated product cancellations
     
-The interactive Power BI dashboard, with the three key analytical areas mentioned above,  can be downloaded here
+The interactive Power BI dashboard, with the three key analytical areas mentioned above,  can be downloaded [here](https://github.com/lamarana-bah/Online-Retail-Analytics/blob/main/online_retail_analytics.pbix)
