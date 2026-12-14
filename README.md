@@ -1,4 +1,4 @@
-# Online Retail Analytics II
+# Online Retail Analytics II [ORK-IN-PROGRESS (currently writing the README section)]
 
 ## Project Background & Overview
 
