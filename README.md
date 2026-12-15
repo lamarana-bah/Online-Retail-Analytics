@@ -1,14 +1,14 @@
 # Online Retail Analytics II 
 ## [WORK-IN-PROGRESS (currently writing the README section)]
 
-## Project Background 
+## 1. Project Background 
 
 
 This project uses the Online Retail II dataset (available [here](https://archive.ics.uci.edu/dataset/502/online+retail+ii)), which contains transactions for a UK-based online store specialising in unique, all-occasion giftware. The dataset contains the business's transactions from 01/12/2009 to 09/12/2011, and the  store's customer base is mostly wholesalers.
 
 The business kept detailed records of cancellations, purchases and other transaction adjustments over the two years, which provide insights into the business's  historical trading activities
 
-## Project Overview
+## 2. Project Overview
 This project aims to evaluate the  business performance by analysing transaction records and identifying areas for improvement.
 
 In this project, SQL Server and Power BI were used in three key analytical areas:
@@ -19,17 +19,142 @@ In this project, SQL Server and Power BI were used in three key analytical areas
     
 The interactive Power BI dashboard, with the three key analytical areas mentioned above,  can be downloaded [here](https://github.com/lamarana-bah/Online-Retail-Analytics/blob/main/online_retail_analytics.pbix)
 
-## Data Structure
-### Source & Data Model
+## 3. Data Structure
+The Online Retail II dataset was initially provided as a single table. Using SQL Server, a separate table, clean_transactions, was created consisting of the appropriate data types and additional columns. Additionally, three analytical views were created within the analytics schema: dim_date, dim_product and vw_sales_lines. These views served as the data sources for the Power BI data model.
+
+The SQL scripts used for data preparation,  quality checks,  Exploratory Data Analysis, and business analysis are available below:
+
+ - [Data Preparation and Quality Checks](scripts/01_data_preparation_and_quality.sql)
+ - [Exploratory Data Analysis (EDA)](scripts/02_eda_analytics_model.sql)
+ - [Business Analysis](scripts/03_business_analysis_and_validation.sql)
+
+### 3.1 Source & Data Model
 The  model for the Online Retail store was built using the three SQL Server views and then imported into Power BI. 
 
- SQL Server View | Power BI | Role 
---- | --- | --- | 
+ SQL Server View | Power BI | Description 
+--- | --- | --- 
 analytics.vw_sales_line | fact_sales | fact table which contains transaction records of the sales table
  analytics.dim_date | dim_date | date dimension containing the dates 
 analytics.dim_product | dim_product | product dimension containing the products
 
-The star schema structure was followed in the Power BI model, where fact_sales was connected to the dimension tables through a one-to-many relationship.
+#### 3.2 Power BI Data Model
+The star schema structure was followed in the Power BI model, where the dimension tables were connected to the fact table through a one-to-many relationship. The star schema is shown below:
 
-#### Power BI Data Model
+![Power BI Data Model](images/star_schema_pbi.png)
+
+**Tables & Definitions** as used in the BI data model:  
+3.2.1. dim_product
+
+Column name | Data Type | Description
+--- | --- | ---
+product_description | Text | Description of the product
+stock_code | Text | Product identifier
+
+3.2.2. dim_date
+
+Column name | Data Type | Description
+--- | --- | ---
+calendar_date | Date | Calendar date
+calendar_quarter | Whole Number | Quarter number in the year
+calendar_year | Whole Number |  Calendar year
+day_name | Text | Days of the week
+day_number | Whole Number | Numeric day number
+is_weekend | True/False | If the day is a weekend or not
+month_name | Text | Name of the month
+month_number | Whole Number | Numeric number of the month
+
+
+3.2.3. fact_sales
+
+Column name | Data Type | Description
+--- | --- | ---
+country | Text | Customer's country
+customer_id | Text | Customer identfier
+hour_of_day | Whole Number |  Work hours
+invoice | Text | Invoice identifier. Invoices with a prefix 'c' represent a  purchase cancellation
+invoice_calendar_date | Date | Transaction date
+invoice_date | Date/Time | Transaction date & time
+price | Whole Number | Items price
+product_description | Text | Description of the product
+quantity | Decimal Number | Number of products purchased
+signed_line_value | Text | Product of quantity and price (maintaining the sign)
+stock_code | Text | Product identifier
+transaction_type | Text | Classification of transactions into 4 groups
+
+
+#### 3.3 Selected DAX Measures & Calculations
+
+In the Power BI model, fourteen measures were created to calculate key business metrics. These metrics were grouped into three folders inside the measures table. The table below shows some selected measures along with their roles.
+
+ Measure | Role
+ --- | ---
+ Total Revenue | Total revenue made from completed sales transactions
+ Total Orders | The total number of unique orders made from completed sales transactions
+ Average Order Value | The average value of each order made
+ Cancellation Value | The total value of cancelled transactions
+ UK Revenue Share | The percentage share of the UK's revenue relative to all other countries' revenue
+ Average Units Per Basket | The average number of items bought in a single order
+
+ 3.3.1 Total Revenue
+ The total revenue was calculated by first multiplying the quantity by the price for each transaction line and then summing up the product.
+ ```
+Total Revenue = 
+    CALCULATE(
+        SUMX(fact_sales, fact_sales[quantity] * fact_sales[price]),
+        fact_sales[transaction_type] = "completed sale"
+        )
+```
+3.3.2 Total Orders
+The total orders were calculated by counting the distinct invoice numbers after filtering for the completed-sale transactions.
+```
+Total Orders = CALCULATE(
+    DISTINCTCOUNT(fact_sales[invoice]),
+    fact_sales[transaction_type] = "completed sale"
+)
+```
+3.3.3  Average Order Value (AOV)
+The AOV was calculated by dividing the total revenue by the total orders.
+```
+Average Order Value = DIVIDE(
+    [Total Revenue],
+    [Total Orders],
+    0)
+```
+
+3.3.4 Cancellation Value
+The cancellation value was calculated by taking the absolute value of the cancelled transactions and then summing them up
+```
+Cancellation Value = CALCULATE(
+    SUMX(fact_sales,
+    ABS(fact_sales[signed_line_value])
+    ),
+   fact_sales[transaction_type] = "cancellation"
+)
+```
+
+3.3.5 UK Revenue Share
+The UK's revenue share was calculated as the proportion of the total revenue generated by the UK and then formatted as a percentage.
+```
+UK Revenue Share = DIVIDE(
+    [UK Revenue],
+    [Total Revenue],
+    0
+)
+```
+
+3.3.6  Average Units Per Basket
+This is calculated by  dividing the  total units sold by the total orders made.
+```
+Average Units Per Basket = DIVIDE(
+        [Units Sold],
+        [Total Orders],
+        0)
+```
+
+
+
+
+
+
+
 
