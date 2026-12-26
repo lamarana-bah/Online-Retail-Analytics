@@ -155,7 +155,7 @@ Average Units Per Basket = DIVIDE(
 
 #### 4.1 Business Performance: 
 
-The business performance page of the dashboard provides an overview of the total revenue, units sold, orders, and AOV using only transactions classified as complete-sale transactions. Bad debts, cancellations and other transaction types were excluded in this report. Moreover, the heatmap illustrates the store's sales activity, with darker spots indicating higher revenue.
+The business performance page of the dashboard provides an overview of the total revenue, units sold, orders, and AOV using only transactions classified as complete-sale transactions. Bad debts, cancellations and other transaction types were excluded from this report. Moreover, the heatmap illustrates the store's sales activity, with darker spots indicating higher revenue.
 
 ![Business Performance](images/business_performance_pbi.png)
 
@@ -170,6 +170,19 @@ The Product & Demand Baskets dashboard page shows the product performance by rev
 The markets and operational risk page examines the cancellation activity and compares the revenues generated across geographic markets
 
 ![Markets & Operational Risks](images/markets_operational_risks_pbi.png)
+
+
+## 5. Insights & Analysis
+
+Key findings, their interpretations and business implications of the three analytical areas are discussed in this section
+
+#### 5.1 Business Performance
+
+Key Findings | Interpretation | Business Implications
+--- | --- | --- 
+
+
+
 
 
 
