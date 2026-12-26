@@ -180,14 +180,16 @@ Key findings, their interpretations and business implications of the three analy
 
 Key Findings | Interpretation | Business Implications
 --- | --- | --- 
+Total revenue reached **£20.96M**over the trading period (two years), with the third and fourth quarters accounting for the highest revenue | The higher revenue in the second half of the year suggests a seasonal pattern in the retailer's trading activity   | Having a proper understanding of the factors driving higher revenues in the second half of the trading period could help the business in planning for inventory, staffing and promotional activities.
+Total orders reached **40k**,  units sold **11M**, and Average Order  Value (AOV) **£523**. The second and third quarters showed a small difference in orders, with the fourth quarter recording the highest volume of orders. | Despite December recording the lowest order volumes in the last quarter, in both 2010 and 2011, it had the highest AOV, followed by January, suggesting higher average spending per order during this period. | Understanding the factors that contribute to higher AOV in December and January could help the business identify opportunities through targeted promotions, cross-selling, or product bundling in the other months.
+Most completed sales revenue was  concentrated between the hours of **09.00** and **16.00**, with relatively little revenue generated outside these hours. Sundays  recorded higher revenues than Saturdays, with Saturdays having the lowest hours of revenue concentration (only 7 hrs). | Daytime hours had the higher revenue concentration, and the higher Sunday revenue suggests stronger purchasing activity on Sundays than Saturdays. | Understanding these patterns could help in operational planning, especially for staffing and customer support  during peak sales activities
 
 
+#### 5.2 Product Demand & Basket Analysis
 
-
-
-
-
-
-
-
+Key Findings | Interpretation | Business Implications
+--- | --- | --- 
+The Average Order Value (AOV) was £523, with an average of 285 units and 25 distinct products per basket. The scatter plot also showed that most products were concentrated within a relatively similar range of revenue and units sold, with a few notable outliers. | Most products exhibited relatively similar levels of revenue and units sold, while a small number stood out with considerably higher values. | Understanding the purchasing patterns associated with different basket sizes could help the business identify opportunities to increase order value through product bundling and cross-selling. The high-performing products could also provide opportunities for targeted promotions and product recommendations.
+**World War 2 Gliders Asstd Designs** was the top-selling product by volume, with 110,138 units sold, followed by **Jumbo Bag Red Retrospot** with 98,768 units. Despite ranking second by units sold, Jumbo Bag Red Retrospot ranked fourth by revenue, generating approximately £150K. Meanwhile, **Paper Craft, Little Birdie** ranked third by revenue, generating approximately £168K, and sixth by units sold. | The differences in rankings suggest that high sales volumes do not necessarily translate into the highest revenue. Products may generate different revenue levels depending on their selling prices and quantities sold. | The business could assess product-level pricing and demand to identify opportunities to improve revenue, particularly among products with high sales volumes but comparatively lower revenue rankings.
+ 
 
